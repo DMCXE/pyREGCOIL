@@ -1,0 +1,63 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*~
+\#*
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+
+# CMake / scikit-build
+_skbuild/
+_cmake_test_compile/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Testing/
+
+# Fortran / native build outputs
+*.o
+*.obj
+*.a
+*.so
+*.mod
+*.smod
+*.d
+.f2py_f2cmap
+f90wrap_*.f90
+*_f90wrapmodule.c
+
+
+# Example / manual generated files
+examples/**/regcoil_out*
+examples/**/nescin.out
+examples/**/coils.*
+examples/**/winding_surface_plot.html
+manual/*.aux
+manual/*.bbl
+manual/*.blg
+manual/*.log
+manual/*.out
+manual/*.toc
+manual/regcoilManual.pdf
+
+# Local scratch
+helper/
