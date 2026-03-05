@@ -4,8 +4,8 @@
     "-DCMAKE_CXX_COMPILER=g++",
     "-DCMAKE_Fortran_COMPILER=gfortran",
     "-DSCALAPACK_LIB_NAME=scalapack",
-    "-DNETCDF_INC_PATH=/Users/dmcxe/miniforge3/envs/cobra/include",
-    "-DNETCDF_LIB_PATH=/Users/dmcxe/miniforge3/envs/cobra/lib",
+    "-DNETCDF_INC_PATH=$CONDA_PREFIX/include",
+    "-DNETCDF_LIB_PATH=$CONDA_PREFIX/lib",
      "-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=FALSE",
     "-DCMAKE_BUILD_RPATH=$CONDA_PREFIX/lib",
     "-DCMAKE_INSTALL_RPATH=$CONDA_PREFIX/lib"
