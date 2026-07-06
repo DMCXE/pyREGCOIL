@@ -9,3 +9,16 @@ requires = [
   "f90wrap"
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "regcoil"
+version = "0.1.0"
+description = "Python wrapper for REGCOIL"
+requires-python = ">=3.9"
+dependencies = [
+  "f90wrap",
+  "numpy>=1.21",
+]
+
+[project.urls]
+Repository = "https://github.com/DMCXE/pyREGCOIL"

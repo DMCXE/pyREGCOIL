@@ -74,11 +74,20 @@ def _fix_duplicate_rpaths(so_file):
 repo_root = pathlib.Path(__file__).resolve().parent
 config_path = repo_root / "cmake_config_file.json"
 
+# cmake_config_file.json references $CONDA_PREFIX, but CMake receives the
+# arguments verbatim - expand environment variables here. $CONDA_PREFIX is
+# taken to mean "the environment this build installs into", so derive it
+# from the running interpreter whenever that is a conda env: the inherited
+# shell value may point at conda's base env (or be unset entirely).
+_interp_prefix = pathlib.Path(sys.executable).resolve().parents[1]
+if (_interp_prefix / "conda-meta").is_dir():
+    os.environ["CONDA_PREFIX"] = str(_interp_prefix)
+
 cmake_args = []
 if config_path.exists():
     with open(config_path) as fp:
         data = json.load(fp)
-        cmake_args = data.get("cmake_args", [])
+        cmake_args = [os.path.expandvars(arg) for arg in data.get("cmake_args", [])]
 
 python_bindir = pathlib.Path(sys.executable).resolve().parent
 for exe_name, cmake_var in (
@@ -122,15 +131,13 @@ class EmptyListWithLength(list):
         return 1
 
 
+# Static metadata (name/version/description/dependencies/python_requires)
+# lives in pyproject.toml [project]; setup() keeps only the scikit-build
+# specifics that cannot be expressed there.
 setup(
-    name="regcoil",
-    version="0.1.0",
     packages=["regcoil"],
     package_dir={"": "python"},
-    install_requires=["f90wrap", "numpy>=1.21"],
-    python_requires=">=3.9",
     ext_modules=EmptyListWithLength(),
-    description="Python wrapper for REGCOIL",
     cmake_args=cmake_args,
     cmake_source_dir=".",
     cmake_install_dir="python",
